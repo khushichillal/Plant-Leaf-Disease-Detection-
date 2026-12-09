@@ -11,3 +11,6 @@ A plant leaf disease scanner built with TensorFlow (`MobileNetV2`) and Gradio us
    git clone [https://github.com/khushichillal/Plant-Leaf-Disease-Detection-.git](https://github.com/khushichillal/Plant-Leaf-Disease-Detection-.git)
    cd Plant-Leaf-Disease-Detection-
    
+2. Install dependencies:
+```bash
+pip install -r requirements.txt
