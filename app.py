@@ -1,21 +1,20 @@
 import gradio as gr
 import numpy as np
 import tensorflow as tf
-from PIL import Image
 
 MODEL_PATH = "leaf_disease_model.keras"
 CLASSES_PATH = "classes.txt"
 IMG_SIZE = (160, 160)
 
 model = tf.keras.models.load_model(MODEL_PATH)
-with open(CLASSES_PATH, "r") as f:
+with open(CLASSES_PATH, "r", encoding="utf-8") as f:
     class_names = [line.strip() for line in f if line.strip()]
 
 def scan_leaf(image):
     if image is None:
         return {}
-    img = Image.fromarray(image).convert("RGB").resize(IMG_SIZE)
-    img_array = np.expand_dims(np.array(img, dtype=np.float32), axis=0)
+    img = tf.image.resize(image, IMG_SIZE)
+    img_array = np.expand_dims(img, axis=0)
     preds = model.predict(img_array, verbose=0)[0]
     return {class_names[i]: float(preds[i]) for i in range(len(class_names))}
 
@@ -24,9 +23,9 @@ demo = gr.Interface(
     inputs=gr.Image(sources=["webcam", "upload"], label="Scan a Leaf"),
     outputs=gr.Label(num_top_classes=3, label="Predicted Condition"),
     title="Leaf Disease Scanner",
-    description="MobileNetV2-based leaf condition classifier trained on 15 PlantVillage classes (tomato, potato, bell pepper)."
+    description="Upload or capture a plant leaf image to classify its condition."
 )
 
 if __name__ == "__main__":
     demo.launch()
-  
+    
